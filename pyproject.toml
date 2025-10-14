@@ -1,0 +1,67 @@
+[project]
+name = "deprecated-property"
+version = "0.1.0"
+description = "Property Depercation tools for normal properties and propcache property types"
+readme = "README.md"
+authors = [
+    { name = "Vizonex", email = "VizonexBusiness@gmail.com" }
+]
+requires-python = ">=3.9"
+dependencies = [
+    # There exists a ref-bug in 0.4.0 so we upgrade to 0.4.1
+    "propcache >= 0.4.1"
+]
+
+# NOTE: EVERYTHING BEYOND THIS LINE DITTOS PROPCACHE!
+
+[tool.local.cythonize]
+# This attr can contain multiple globs
+src = ["deprecated_property/*.pyx"]
+
+[tool.local.cythonize.env]
+# Env vars provisioned during cythonize call
+#CFLAGS = "-DCYTHON_TRACE=1 ${CFLAGS}"
+#LDFLAGS = "${LDFLAGS}"
+
+[tool.local.cythonize.flags]
+# This section can contain the following booleans:
+# * annotate — generate annotated HTML page for source files
+# * build — build extension modules using distutils
+# * inplace — build extension modules in place using distutils (implies -b)
+# * force — force recompilation
+# * quiet — be less verbose during compilation
+# * lenient — increase Python compat by ignoring some compile time errors
+# * keep-going — compile as much as possible, ignore compilation failures
+annotate = false
+build = false
+inplace = true
+force = true
+quiet = false
+lenient = false
+keep-going = false
+
+[tool.local.cythonize.kwargs]
+# This section can contain args that have values:
+# * exclude=PATTERN      exclude certain file patterns from the compilation
+# * parallel=N    run builds in N parallel jobs (default: calculated per system)
+# exclude = "**.py"
+# parallel = 12
+
+[tool.local.cythonize.kwargs.directive]
+# This section can contain compiler directives. Ref:
+# https://cython.rtfd.io/en/latest/src/userguide/source_files_and_compilation.html#compiler-directives
+embedsignature = "True"
+emit_code_comments = "True"
+linetrace = "True"  # Implies `profile=True`
+
+[tool.local.cythonize.kwargs.compile-time-env]
+# This section can contain compile time env vars
+
+[tool.local.cythonize.kwargs.option]
+# This section can contain cythonize options
+# Ref: https://github.com/cython/cython/blob/d6e6de9/Cython/Compiler/Options.py#L694-L730
+#docstrings = "True"
+#embed_pos_in_docstring = "True"
+#warning_errors = "True"
+#error_on_unknown_names = "True"
+#error_on_uninitialized = "True"
